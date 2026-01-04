@@ -1,0 +1,36 @@
+{
+  "versions": {
+    "v1_deduplicated": {
+      "total": 4168,
+      "difficulty_distribution": {
+        "easy": 2649,
+        "medium": 1494,
+        "hard": 25
+      }
+    },
+    "v2_smart_sampling": {
+      "total": 5273,
+      "difficulty_distribution": {
+        "easy": 3431,
+        "medium": 1817,
+        "hard": 25
+      }
+    },
+    "v3_full_data": {
+      "total": 5656,
+      "difficulty_distribution": {
+        "easy": 3707,
+        "medium": 1924,
+        "hard": 25
+      }
+    }
+  },
+  "validation": {
+    "total": 544,
+    "difficulty_distribution": {
+      "easy": 346,
+      "medium": 198,
+      "hard": 0
+    }
+  }
+}

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuestifyEdu - Bloom's Taxonomy Question Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        min-height: 100vh;
+        padding: 2rem;
+        color: #e4e4e7;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .header h1 {
+        font-size: 2.8rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #00d9ff, #00ff88);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        color: #a1a1aa;
+      }
+
+      .badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #00d9ff22, #00ff8822);
+        border: 1px solid #00d9ff44;
+        padding: 0.4rem 1.2rem;
+        border-radius: 25px;
+        font-size: 0.875rem;
+        margin-top: 0.75rem;
+        color: #00d9ff;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: #e4e4e7;
+        font-size: 1rem;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        resize: vertical;
+        min-height: 120px;
+        color: #fff;
+        transition: all 0.3s ease;
+      }
+
+      textarea::placeholder {
+        color: #71717a;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #00d9ff;
+        box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.15);
+      }
+
+      /* Bloom's Taxonomy Level Selector */
+      .level-selector {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+
+      @media (max-width: 768px) {
+        .level-selector {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .level-option {
+        position: relative;
+      }
+
+      .level-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .level-option label {
+        display: block;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s ease;
+        margin-bottom: 0;
+      }
+
+      .level-option label:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .level-code {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .level-name {
+        font-size: 0.75rem;
+        color: #a1a1aa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Level colors */
+      .level-option.c1 input:checked + label {
+        background: linear-gradient(135deg, #22c55e22, #22c55e44);
+        border-color: #22c55e;
+      }
+      .level-option.c1 label .level-code {
+        color: #22c55e;
+      }
+
+      .level-option.c2 input:checked + label {
+        background: linear-gradient(135deg, #3b82f622, #3b82f644);
+        border-color: #3b82f6;
+      }
+      .level-option.c2 label .level-code {
+        color: #3b82f6;
+      }
+
+      .level-option.c3 input:checked + label {
+        background: linear-gradient(135deg, #06b6d422, #06b6d444);
+        border-color: #06b6d4;
+      }
+      .level-option.c3 label .level-code {
+        color: #06b6d4;
+      }
+
+      .level-option.c4 input:checked + label {
+        background: linear-gradient(135deg, #f59e0b22, #f59e0b44);
+        border-color: #f59e0b;
+      }
+      .level-option.c4 label .level-code {
+        color: #f59e0b;
+      }
+
+      .level-option.c5 input:checked + label {
+        background: linear-gradient(135deg, #ef444422, #ef444444);
+        border-color: #ef4444;
+      }
+      .level-option.c5 label .level-code {
+        color: #ef4444;
+      }
+
+      .level-option.c6 input:checked + label {
+        background: linear-gradient(135deg, #a855f722, #a855f744);
+        border-color: #a855f7;
+      }
+      .level-option.c6 label .level-code {
+        color: #a855f7;
+      }
+
+      .level-option input:checked + label {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .level-option input:checked + label .level-name {
+        color: #fff;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 1.1rem 2rem;
+        background: linear-gradient(135deg, #00d9ff, #00ff88);
+        color: #0a0a0a;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 217, 255, 0.3);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .result-card {
+        background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 255, 136, 0.1));
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 217, 255, 0.3);
+      }
+
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .result-level {
+        background: linear-gradient(135deg, #00d9ff, #00ff88);
+        color: #0a0a0a;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.875rem;
+      }
+
+      .result-label {
+        font-size: 0.875rem;
+        color: #a1a1aa;
+        font-weight: 600;
+      }
+
+      .result-text {
+        font-size: 1.3rem;
+        color: #fff;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .examples {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .example-card {
+        padding: 1.25rem;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .example-card:hover {
+        background: rgba(0, 217, 255, 0.1);
+        border-color: #00d9ff;
+        transform: translateY(-3px);
+      }
+
+      .example-title {
+        font-weight: 600;
+        color: #00d9ff;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .example-text {
+        font-size: 0.875rem;
+        color: #a1a1aa;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .loading.active {
+        display: block;
+      }
+
+      .spinner {
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        border-top: 4px solid #00d9ff;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error {
+        background: rgba(239, 68, 68, 0.2);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+        display: none;
+      }
+
+      .error.active {
+        display: block;
+      }
+
+      .info-box {
+        background: rgba(0, 217, 255, 0.1);
+        border: 1px solid rgba(0, 217, 255, 0.3);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-box p {
+        color: #a1a1aa;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .info-box strong {
+        color: #00d9ff;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 2rem;
+        color: #52525b;
+        font-size: 0.875rem;
+      }
+
+      .footer a {
+        color: #00d9ff;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🎓 QuestifyEdu</h1>
+        <p>Bloom's Taxonomy Question Generator - Bahasa Indonesia</p>
+        <span class="badge">Model V8 • T5-based • 244M Parameters • C1-C6 Support</span>
+      </div>
+
+      <div class="card">
+        <div class="info-box">
+          <p><strong>Bloom's Taxonomy</strong> adalah kerangka klasifikasi tingkat kognitif dalam pendidikan. Pilih level C1-C6 untuk menghasilkan pertanyaan dengan tingkat pemikiran yang berbeda.</p>
+        </div>
+
+        <div class="form-group">
+          <label>📝 Masukkan Teks / Konteks</label>
+          <textarea id="context" placeholder="Contoh: Indonesia merdeka pada tanggal 17 Agustus 1945. Proklamasi dibacakan oleh Soekarno dan Hatta di Jakarta..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>🎯 Pilih Level Kognitif (Bloom's Taxonomy)</label>
+          <div class="level-selector">
+            <div class="level-option c1">
+              <input type="radio" name="level" id="c1" value="c1" checked />
+              <label for="c1">
+                <span class="level-code">C1</span>
+                <span class="level-name">Mengingat</span>
+              </label>
+            </div>
+            <div class="level-option c2">
+              <input type="radio" name="level" id="c2" value="c2" />
+              <label for="c2">
+                <span class="level-code">C2</span>
+                <span class="level-name">Memahami</span>
+              </label>
+            </div>
+            <div class="level-option c3">
+              <input type="radio" name="level" id="c3" value="c3" />
+              <label for="c3">
+                <span class="level-code">C3</span>
+                <span class="level-name">Menerapkan</span>
+              </label>
+            </div>
+            <div class="level-option c4">
+              <input type="radio" name="level" id="c4" value="c4" />
+              <label for="c4">
+                <span class="level-code">C4</span>
+                <span class="level-name">Menganalisis</span>
+              </label>
+            </div>
+            <div class="level-option c5">
+              <input type="radio" name="level" id="c5" value="c5" />
+              <label for="c5">
+                <span class="level-code">C5</span>
+                <span class="level-name">Mengevaluasi</span>
+              </label>
+            </div>
+            <div class="level-option c6">
+              <input type="radio" name="level" id="c6" value="c6" />
+              <label for="c6">
+                <span class="level-code">C6</span>
+                <span class="level-name">Mencipta</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" onclick="generateQuestion()">✨ Generate Pertanyaan</button>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Generating question...</p>
+        </div>
+
+        <div class="error" id="error"></div>
+      </div>
+
+      <div class="card" id="result" style="display: none">
+        <div class="result-card">
+          <div class="result-header">
+            <span class="result-label">Pertanyaan yang dihasilkan:</span>
+            <span class="result-level" id="levelBadge">C1</span>
+          </div>
+          <div class="result-text" id="question"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label>💡 Contoh Teks (Klik untuk mencoba)</label>
+        <div class="examples">
+          <div class="example-card" onclick="useExample(0)">
+            <div class="example-title">📜 Sejarah Indonesia</div>
+            <div class="example-text">Proklamasi kemerdekaan Indonesia dibacakan pada tanggal 17 Agustus 1945 oleh Soekarno dan Mohammad Hatta di Jalan Pegangsaan Timur 56, Jakarta.</div>
+          </div>
+          <div class="example-card" onclick="useExample(1)">
+            <div class="example-title">🌿 Sains - Fotosintesis</div>
+            <div class="example-text">Fotosintesis adalah proses biokimia yang dilakukan tumbuhan untuk menghasilkan energi dengan menggunakan cahaya matahari, air, dan karbon dioksida.</div>
+          </div>
+          <div class="example-card" onclick="useExample(2)">
+            <div class="example-title">🏔️ Geografi - Danau Toba</div>
+            <div class="example-text">Danau Toba adalah danau vulkanik terbesar di Indonesia dan Asia Tenggara. Danau ini terbentuk akibat letusan supervolcano sekitar 74.000 tahun yang lalu.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>QuestifyEdu V8 • Powered by T5 Transformer • <a href="/docs" target="_blank">API Documentation</a></p>
+      </div>
+    </div>
+
+    <script>
+      const examples = [
+        "Proklamasi kemerdekaan Indonesia dibacakan pada tanggal 17 Agustus 1945 oleh Soekarno dan Mohammad Hatta di Jalan Pegangsaan Timur 56, Jakarta. Proklamasi ini menandai berakhirnya penjajahan dan dimulainya era kemerdekaan Indonesia.",
+        "Fotosintesis adalah proses biokimia yang dilakukan tumbuhan untuk menghasilkan energi. Dalam proses ini, tumbuhan menggunakan cahaya matahari, air, dan karbon dioksida untuk menghasilkan glukosa dan oksigen.",
+        "Danau Toba adalah danau vulkanik terbesar di Indonesia dan Asia Tenggara. Danau ini terbentuk akibat letusan supervolcano sekitar 74.000 tahun yang lalu. Di tengah danau terdapat Pulau Samosir yang merupakan pulau vulkanik.",
+      ];
+
+      const levelNames = {
+        c1: "C1 - Mengingat",
+        c2: "C2 - Memahami",
+        c3: "C3 - Menerapkan",
+        c4: "C4 - Menganalisis",
+        c5: "C5 - Mengevaluasi",
+        c6: "C6 - Mencipta",
+      };
+
+      function useExample(index) {
+        document.getElementById("context").value = examples[index];
+      }
+
+      async function generateQuestion() {
+        const context = document.getElementById("context").value.trim();
+        const level = document.querySelector('input[name="level"]:checked').value;
+
+        const loadingEl = document.getElementById("loading");
+        const errorEl = document.getElementById("error");
+        const resultEl = document.getElementById("result");
+        const questionEl = document.getElementById("question");
+        const levelBadge = document.getElementById("levelBadge");
+        const btn = document.querySelector(".btn");
+
+        // Validation
+        if (context.length < 20) {
+          errorEl.textContent = "⚠️ Konteks terlalu pendek. Minimal 20 karakter.";
+          errorEl.classList.add("active");
+          return;
+        }
+
+        // Reset UI
+        errorEl.classList.remove("active");
+        resultEl.style.display = "none";
+        loadingEl.classList.add("active");
+        btn.disabled = true;
+
+        try {
+          const response = await fetch("http://localhost:5000/generate", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              context: context,
+              level: level,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error("API request failed");
+          }
+
+          const data = await response.json();
+
+          // Show result
+          questionEl.textContent = data.question;
+          levelBadge.textContent = levelNames[level];
+          resultEl.style.display = "block";
+
+          // Smooth scroll to result
+          resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (error) {
+          errorEl.textContent = "❌ Gagal generate pertanyaan. Pastikan API server sudah berjalan (python api_server.py)";
+          errorEl.classList.add("active");
+        } finally {
+          loadingEl.classList.remove("active");
+          btn.disabled = false;
+        }
+      }
+
+      // Allow Ctrl+Enter to generate
+      document.getElementById("context").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.ctrlKey) {
+          generateQuestion();
+        }
+      });
+    </script>
+  </body>
+</html>

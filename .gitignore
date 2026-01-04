@@ -1,0 +1,116 @@
+# ========================================
+# QuestifyEdu - Git Ignore File
+# ========================================
+
+# ==================
+# Python
+# ==================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==================
+# Virtual Environment
+# ==================
+venv/
+ENV/
+env/
+.venv/
+
+# ==================
+# IDE
+# ==================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==================
+# Jupyter Notebook
+# ==================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ==================
+# Virtual Environment & Cache (EXCLUDED)
+# ==================
+venv/
+ENV/
+.venv/
+__pycache__/
+
+# ==================
+# Old Model Versions (keep only v8)
+# ==================
+models/questify-difficulty-aware-qg/
+models/questify-difficulty-aware-qg-v2/
+models/questify-difficulty-aware-qg-v3/
+models/questify-difficulty-aware-qg-v4/
+models/questify-difficulty-aware-qg-v5/
+models/questify-difficulty-aware-qg-v6/
+models/questify-difficulty-aware-qg-v7/
+
+# ==================
+# Temporary/Development Files
+# ==================
+outputs/
+prompts/
+test_*.txt
+eval_*.txt
+*.log
+
+# ==================
+# Development Scripts (not needed for final)
+# ==================
+analyze_*.py
+compare_*.py
+check_*.py
+create_*.py
+prepare_*.py
+deep_analysis.py
+quick_inference_test.py
+inference_difficulty.py
+
+# ==================
+# Old Documentation (keep only README.md)
+# ==================
+API_README.md
+DATASET_COMPARISON_GUIDE.md
+NOTEBOOK_GUIDE.md
+PREPROCESSING_OPTIMIZATION_SUMMARY.md
+QUICK_START.md
+QuestifyEdu_Step02_Preprocessing.md
+README_STEP02_OPTIMIZED.md
+README_TRAINING.md
+STEP_BY_STEP_RUN_NOTEBOOK.md
+TRAINING_CHECKLIST.md
+TRAINING_READY.md
+
+# ==================
+# OS Files
+# ==================
+.DS_Store
+Thumbs.db
+
+# ==================
+# Gemini/Cache
+# ==================
+.gemini/
